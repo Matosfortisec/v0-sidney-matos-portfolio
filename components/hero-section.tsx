@@ -247,7 +247,7 @@ export function HeroSection() {
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          className="relative flex-shrink-0 w-72 h-80 sm:w-80 sm:h-96 lg:w-96 lg:h-[480px]"
+          className="relative flex-shrink-0 w-52 h-60 sm:w-60 sm:h-72 lg:w-72 lg:h-80"
         >
           {/* Glow ring behind image */}
           <div
@@ -282,7 +282,7 @@ export function HeroSection() {
             fill
             priority
             className="rounded-2xl object-cover object-top"
-            sizes="(max-width: 640px) 288px, (max-width: 1024px) 320px, 384px"
+            sizes="(max-width: 640px) 208px, (max-width: 1024px) 240px, 288px"
           />
         </motion.div>
 
