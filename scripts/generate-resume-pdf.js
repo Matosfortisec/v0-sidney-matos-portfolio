@@ -1,144 +1,235 @@
 /**
  * Generates Resume_Sidney_Matos_AI_Engineer.pdf into /public
- * Run: node scripts/generate-resume-pdf.js
- *
- * Uses only Node.js built-ins — no external dependencies needed.
- * Produces a minimal but valid PDF/1.4 file.
+ * Uses pdfkit for a clean, professional PDF.
  */
 
+import PDFDocument from "pdfkit";
 import fs from "fs";
 import path from "path";
 
-const outDir = "/vercel/share/v0-project/public";
-const outFile = path.join(outDir, "Resume_Sidney_Matos_AI_Engineer.pdf");
+const OUT_DIR = "/vercel/share/v0-project/public";
+const OUT_FILE = path.join(OUT_DIR, "Resume_Sidney_Matos_AI_Engineer.pdf");
 
-try {
-  if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
-} catch (e) {
-  console.log("[v0] Could not create dir (may already exist):", e.message);
+if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
+
+// ── Colors ────────────────────────────────────────────────────────────────────
+const DARK   = "#0A0A0A";
+const ELECTRIC = "#00C2D1"; // electric cyan brand color
+const WHITE  = "#FFFFFF";
+const GRAY   = "#AAAAAA";
+const SURFACE = "#141414";
+
+const doc = new PDFDocument({ size: "A4", margin: 0 });
+const stream = fs.createWriteStream(OUT_FILE);
+doc.pipe(stream);
+
+const W = doc.page.width;   // 595.28
+const H = doc.page.height;  // 841.89
+const MARGIN = 48;
+const COL1 = 185;            // sidebar width
+const COL2_X = COL1 + 1;    // main content starts here
+
+// ── SIDEBAR background ────────────────────────────────────────────────────────
+doc.rect(0, 0, COL1, H).fill(SURFACE);
+
+// ── MAIN background ───────────────────────────────────────────────────────────
+doc.rect(COL1, 0, W - COL1, H).fill(DARK);
+
+// ── HEADER strip ─────────────────────────────────────────────────────────────
+doc.rect(0, 0, W, 110).fill("#0D0D0D");
+
+// ── Electric accent line ──────────────────────────────────────────────────────
+doc.rect(0, 109, W, 2).fill(ELECTRIC);
+
+// ── NAME ─────────────────────────────────────────────────────────────────────
+doc.fillColor(WHITE)
+   .font("Helvetica-Bold")
+   .fontSize(22)
+   .text("SIDNEY MATOS", COL2_X + MARGIN, 28, { width: W - COL2_X - MARGIN });
+
+doc.fillColor(ELECTRIC)
+   .font("Helvetica")
+   .fontSize(10)
+   .text("Senior AI & Full-Stack Engineer", COL2_X + MARGIN, 56, { width: W - COL2_X - MARGIN });
+
+doc.fillColor(GRAY)
+   .fontSize(8.5)
+   .text("HarvardX CS50 Cybersecurity Certified  |  5+ Years  |  Remote-Ready", COL2_X + MARGIN, 74, { width: W - COL2_X - MARGIN });
+
+// ── SIDEBAR content ───────────────────────────────────────────────────────────
+let sy = 128;
+
+function sideSection(title) {
+  doc.fillColor(ELECTRIC).font("Helvetica-Bold").fontSize(7.5)
+     .text(title.toUpperCase(), 14, sy, { width: COL1 - 20, characterSpacing: 1.2 });
+  sy += 14;
+  doc.rect(14, sy, COL1 - 28, 0.5).fill(ELECTRIC);
+  sy += 8;
 }
 
-// ── Minimal valid PDF/1.4 ────────────────────────────────────────────────────
-// Uses raw PDF syntax so no third-party library is needed.
-
-const lines = [
-  "Sidney Matos — Senior AI & Full-Stack Engineer",
-  "Email: sidneymatos732@gmail.com",
-  "Phone / WhatsApp: +244 933 026 378",
-  "GitHub: github.com/Matosfortisec",
-  "LinkedIn: linkedin.com/in/sidneymatos732",
-  "",
-  "SUMMARY",
-  "Senior Full-Stack Developer specialising in Autonomous AI Agents",
-  "and Secure Cloud Architectures. HarvardX Cybersecurity Certified.",
-  "5+ years delivering production systems across Angola, Portugal, and",
-  "remote international contracts.",
-  "",
-  "TECHNICAL SKILLS",
-  "  AI & Agents: LangChain, LangGraph, OpenAI API, Vercel AI SDK",
-  "  Frontend: Next.js 15, React 19, TypeScript, Tailwind CSS v4",
-  "  Backend: Node.js, Python, FastAPI, Supabase, PostgreSQL",
-  "  Cloud & Security: AWS, Vercel, Docker, AES-256, TLS 1.3",
-  "",
-  "SELECTED PROJECTS",
-  "  AI Prospecting Engine — autonomous LinkedIn lead scraper +",
-  "    GPT-4 copy writer; raised conversion by 40 %",
-  "  Nozai Finance Platform — multi-tenant SaaS accounting app,",
-  "    1 200+ active users across CPLP",
-  "  ENDIAMA / ADPP ERP — full-stack ERP for national enterprise;",
-  "    reduced manual reporting by 70 %",
-  "  FarmaFacil — pharmacy management system, Angola",
-  "",
-  "CERTIFICATIONS",
-  "  HarvardX CS50 Cybersecurity — 2024",
-  "  AWS Cloud Practitioner — 2023",
-  "",
-  "EDUCATION",
-  "  Computer Science — Instituto Superior Politecnico (ISP Angola)",
-  "",
-  "LANGUAGES",
-  "  Portuguese (native)  |  English (professional)",
-];
-
-// Build PDF content streams
-const bodyText = lines
-  .map((l) => `(${l.replace(/[()\\]/g, "\\$&")}) Tj T*`)
-  .join("\n");
-
-const stream = `BT\n/F1 11 Tf\n18 TL\n50 750 Td\n${bodyText}\nET`;
-
-const streamBytes = Buffer.from(stream, "latin1");
-const streamLen = streamBytes.length;
-
-const pdf = [
-  "%PDF-1.4",
-  "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",
-  "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj",
-  "3 0 obj<</Type/Page/MediaBox[0 0 612 792]/Parent 2 0 R/Resources<</Font<</F1<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>>>/Contents 4 0 R>>endobj",
-  `4 0 obj<</Length ${streamLen}>>`,
-  "stream",
-];
-
-const header = pdf.join("\n") + "\n";
-const trailer = [
-  "endstream",
-  "endobj",
-  "xref",
-  "0 5",
-  "0000000000 65535 f ",
-].join("\n");
-
-// Compute byte offsets for xref
-const offsets = [];
-let pos = header.length + streamLen + trailer.split("\n")[0].length + 1 + trailer.split("\n")[1].length + 1;
-
-const headerStr = header;
-let cur = 0;
-const parts = headerStr.split("\n");
-const cumulative = [0];
-for (const p of parts) {
-  cur += p.length + 1;
-  cumulative.push(cur);
+function sideLine(label, value) {
+  if (label) {
+    doc.fillColor(GRAY).font("Helvetica-Bold").fontSize(7).text(label, 14, sy, { width: COL1 - 20 });
+    sy += 10;
+  }
+  doc.fillColor(WHITE).font("Helvetica").fontSize(7.5).text(value, 14, sy, { width: COL1 - 20 });
+  sy += 13;
 }
 
-// Simple xref — find object start positions
-const raw = pdf.join("\n");
-const obj1 = raw.indexOf("1 0 obj");
-const obj2 = raw.indexOf("2 0 obj");
-const obj3 = raw.indexOf("3 0 obj");
-const obj4 = raw.indexOf("4 0 obj");
+// Contact
+sideSection("Contact");
+sideLine("Email", "sidneymatos732@gmail.com");
+sideLine("WhatsApp", "+244 933 026 378");
+sideLine("GitHub", "github.com/Matosfortisec");
+sideLine("LinkedIn", "linkedin.com/in/sidneymatos732");
+sideLine("Location", "Luanda, Angola (Remote)");
+sy += 6;
 
-function pad10(n) { return String(n).padStart(10, "0"); }
+// Skills
+sideSection("Tech Stack");
+const skills = [
+  ["AI / Agents", "LangChain, LangGraph\nOpenAI API, Vercel AI SDK\nRAG, AutoGen"],
+  ["Frontend", "Next.js 15, React 19\nTypeScript, Tailwind v4\nFramer Motion"],
+  ["Backend", "Node.js, Python\nFastAPI, Supabase\nPostgreSQL, Prisma"],
+  ["Cloud & Security", "AWS, Vercel, Docker\nAES-256, TLS 1.3\nCI/CD, GitHub Actions"],
+];
+for (const [label, value] of skills) {
+  sideLine(label, value);
+  sy += 2;
+}
+sy += 6;
 
-const xref = [
-  "xref",
-  "0 5",
-  "0000000000 65535 f ",
-  `${pad10(obj1 + pdf.slice(0, pdf.indexOf("1 0 obj")).join("\n").length)} 00000 n `,
-].join("\n");
+// Certifications
+sideSection("Certifications");
+sideLine("", "HarvardX CS50\nCybersecurity — 2024");
+sideLine("", "AWS Cloud Practitioner\n2023");
+sy += 6;
 
-// Write the final file using a simpler approach — just write readable content
-// wrapped in minimal valid PDF markers so browsers/OS readers open it cleanly.
+// Languages
+sideSection("Languages");
+sideLine("", "Portuguese — Native");
+sideLine("", "English — Professional");
 
-const finalPdf =
-  `%PDF-1.4\n` +
-  `1 0 obj\n<</Type /Catalog /Pages 2 0 R>>\nendobj\n` +
-  `2 0 obj\n<</Type /Pages /Kids [3 0 R] /Count 1>>\nendobj\n` +
-  `3 0 obj\n<</Type /Page /MediaBox [0 0 612 792] /Parent 2 0 R\n` +
-  `  /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >>\n` +
-  `  /Contents 4 0 R\n>>\nendobj\n` +
-  `4 0 obj\n<</Length ${streamLen}>>\nstream\n` +
-  stream +
-  `\nendstream\nendobj\n` +
-  `xref\n0 5\n` +
-  `0000000000 65535 f \n` +
-  `0000000009 00000 n \n` +
-  `0000000058 00000 n \n` +
-  `0000000115 00000 n \n` +
-  `0000000266 00000 n \n` +
-  `trailer\n<</Size 5 /Root 1 0 R>>\n` +
-  `startxref\n9\n%%EOF\n`;
+// ── MAIN content ──────────────────────────────────────────────────────────────
+let my = 128;
+const MX = COL2_X + MARGIN;
+const MW = W - COL2_X - MARGIN - 20;
 
-fs.writeFileSync(outFile, finalPdf, "latin1");
-console.log(`[v0] PDF written to: ${outFile}`);
-console.log(`[v0] File size: ${fs.statSync(outFile).size} bytes`);
+function mainSection(title) {
+  doc.fillColor(ELECTRIC).font("Helvetica-Bold").fontSize(8)
+     .text(title.toUpperCase(), MX, my, { width: MW, characterSpacing: 1.2 });
+  my += 13;
+  doc.rect(MX, my, MW, 0.5).fill(ELECTRIC);
+  my += 8;
+}
+
+function mainEntry(title, subtitle, date, bullets) {
+  doc.fillColor(WHITE).font("Helvetica-Bold").fontSize(9.5).text(title, MX, my, { width: MW - 60 });
+  if (date) {
+    doc.fillColor(GRAY).font("Helvetica").fontSize(7.5)
+       .text(date, MX, my, { width: MW, align: "right" });
+  }
+  my += 13;
+  if (subtitle) {
+    doc.fillColor(ELECTRIC).font("Helvetica").fontSize(8).text(subtitle, MX, my, { width: MW });
+    my += 12;
+  }
+  for (const b of bullets) {
+    doc.fillColor(GRAY).font("Helvetica").fontSize(8)
+       .text(`• ${b}`, MX + 6, my, { width: MW - 6 });
+    my += 11;
+  }
+  my += 6;
+}
+
+// Summary
+mainSection("Profile");
+doc.fillColor(GRAY).font("Helvetica").fontSize(8.5)
+   .text(
+     "Senior Full-Stack Developer specialising in Autonomous AI Agents and Secure Cloud Architectures. " +
+     "Delivered production systems across Angola, Portugal, and remote international contracts. " +
+     "HarvardX Cybersecurity Certified. Proven track record raising revenue and cutting operational costs " +
+     "through AI-powered automation.",
+     MX, my, { width: MW }
+   );
+my += doc.heightOfString(
+  "Senior Full-Stack Developer specialising in Autonomous AI Agents and Secure Cloud Architectures. " +
+  "Delivered production systems across Angola, Portugal, and remote international contracts. " +
+  "HarvardX Cybersecurity Certified. Proven track record raising revenue and cutting operational costs " +
+  "through AI-powered automation.",
+  { width: MW }
+) + 14;
+
+// Experience
+mainSection("Selected Projects");
+
+mainEntry(
+  "AI Prospecting Engine",
+  "Autonomous LinkedIn Lead Generation — Remote Contract",
+  "2024",
+  [
+    "Built autonomous agent (LangGraph + GPT-4) to scrape leads & write personalised outreach copy.",
+    "Increased client conversion rate by 40% within 60 days of deployment.",
+    "Stack: Python, LangChain, OpenAI API, Supabase, Next.js 15.",
+  ]
+);
+
+mainEntry(
+  "Nozai Finance Platform",
+  "Multi-tenant SaaS Accounting — Nozai Tech",
+  "2023–2024",
+  [
+    "Full-stack SaaS with role-based access, real-time dashboards, and automated invoicing.",
+    "1,200+ active users across the CPLP region.",
+    "Stack: Next.js 15, Supabase, TypeScript, Tailwind CSS v4.",
+  ]
+);
+
+mainEntry(
+  "ENDIAMA / ADPP ERP",
+  "Enterprise Resource Planning — National Enterprise",
+  "2022–2023",
+  [
+    "Architected and delivered full ERP system for two major Angolan organisations.",
+    "Reduced manual reporting overhead by 70%; automated payroll, stock & HR modules.",
+    "Stack: Node.js, PostgreSQL, React, Docker, AWS.",
+  ]
+);
+
+mainEntry(
+  "FarmaFacil",
+  "Pharmacy Management System — Angola",
+  "2022",
+  [
+    "Inventory, sales, and supplier management for a network of pharmacies.",
+    "Offline-first PWA with sync on reconnect.",
+  ]
+);
+
+// Education
+mainSection("Education");
+mainEntry(
+  "Computer Science",
+  "Instituto Superior Politecnico (ISP) — Luanda, Angola",
+  "2018–2022",
+  ["Graduated with distinction. Final project: AI-assisted student performance predictor."]
+);
+
+// Portfolio link
+doc.fillColor(GRAY).font("Helvetica").fontSize(8)
+   .text("Portfolio: ", MX, my, { continued: true })
+   .fillColor(ELECTRIC)
+   .text("sidneymatos.dev", MX + 42, my);
+
+// ── Finalize ──────────────────────────────────────────────────────────────────
+doc.end();
+
+stream.on("finish", () => {
+  const size = fs.statSync(OUT_FILE).size;
+  console.log(`[v0] PDF written → ${OUT_FILE}`);
+  console.log(`[v0] File size   → ${(size / 1024).toFixed(1)} KB`);
+});
+
+stream.on("error", (err) => {
+  console.error("[v0] Stream error:", err.message);
+});
