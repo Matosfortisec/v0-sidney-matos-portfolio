@@ -50,7 +50,7 @@ export function TrustBanner() {
       style={{ background: "oklch(0.10 0 0)" }}
     >
       <div className="max-w-7xl mx-auto">
-        {/* Section label */}
+        {/* Section divider label */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -58,23 +58,17 @@ export function TrustBanner() {
           transition={{ duration: 0.5 }}
           className="flex items-center gap-3 mb-10"
         >
-          <div
-            className="h-px flex-1"
-            style={{ background: "oklch(0.22 0 0)" }}
-          />
+          <div className="h-px flex-1" style={{ background: "oklch(0.22 0 0)" }} />
           <span
             className="text-xs font-mono font-semibold tracking-widest uppercase px-4"
             style={{ color: "oklch(0.45 0 0)" }}
           >
             {t.trust.title}
           </span>
-          <div
-            className="h-px flex-1"
-            style={{ background: "oklch(0.22 0 0)" }}
-          />
+          <div className="h-px flex-1" style={{ background: "oklch(0.22 0 0)" }} />
         </motion.div>
 
-        {/* Cards grid */}
+        {/* 4-column credential cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {cards.map((card, i) => {
             const Icon = card.icon;
@@ -86,21 +80,23 @@ export function TrustBanner() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
                 className="relative flex flex-col gap-3 p-6 rounded-2xl overflow-hidden group cursor-default transition-all duration-300"
                 style={{
                   background: "oklch(0.13 0 0)",
                   border: "1px solid oklch(0.20 0 0)",
                 }}
-                whileHover={{ scale: 1.02 }}
               >
-                {/* Background glow on hover */}
+                {/* Hover glow */}
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl"
                   style={{
                     background: `radial-gradient(circle at 20% 20%, ${card.accent}14, transparent 60%)`,
                   }}
+                  aria-hidden="true"
                 />
 
+                {/* Icon badge */}
                 <div
                   className="w-10 h-10 rounded-xl flex items-center justify-center"
                   style={{
@@ -108,9 +104,10 @@ export function TrustBanner() {
                     border: `1px solid ${card.accent}30`,
                   }}
                 >
-                  <Icon size={18} style={{ color: card.accent }} />
+                  <Icon size={18} style={{ color: card.accent }} aria-hidden="true" />
                 </div>
 
+                {/* Text */}
                 <div>
                   <p className="text-sm font-semibold" style={{ color: "oklch(0.88 0 0)" }}>
                     {t.trust[card.titleKey]}
@@ -120,10 +117,13 @@ export function TrustBanner() {
                   </p>
                 </div>
 
-                {/* Bottom accent bar */}
+                {/* Bottom accent line */}
                 <div
                   className="absolute bottom-0 left-6 right-6 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: `linear-gradient(90deg, transparent, ${card.accent}60, transparent)` }}
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${card.accent}60, transparent)`,
+                  }}
+                  aria-hidden="true"
                 />
               </motion.div>
             );
