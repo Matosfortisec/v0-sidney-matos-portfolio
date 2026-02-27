@@ -204,7 +204,7 @@ export function HeroSection() {
             </a>
 
             <a
-              href="/Resume_Sidney_Matos_AI_Engineer.pdf"
+              href="/api/resume"
               download="Resume_Sidney_Matos_AI_Engineer.pdf"
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-200 hover:scale-105"
               style={{
