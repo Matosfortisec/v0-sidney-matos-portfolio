@@ -26,7 +26,7 @@ const skillGroups = [
     icon: Layout,
     labelKey: "frontend" as const,
     accent: "oklch(0.72 0.17 145)",
-    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Framer Motion", "Radix UI"],
+    tags: ["Next.js 15", "React 19", "TypeScript", "Tailwind v4", "Framer Motion", "Radix UI"],
     stat: "6+",
     statSub: "years",
   },

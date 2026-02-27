@@ -225,7 +225,7 @@ export function HeroSection() {
             animate="show"
             className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-2"
           >
-            {["Next.js 16", "TypeScript", "Supabase", "Vercel AI SDK", "Python", "Vercel"].map((tech) => (
+            {["Next.js 15", "TypeScript", "Supabase", "Vercel AI SDK", "Python", "Vercel"].map((tech) => (
               <span
                 key={tech}
                 className="px-3 py-1 rounded-full text-xs font-mono tracking-wide"

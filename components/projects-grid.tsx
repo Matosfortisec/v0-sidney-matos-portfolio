@@ -53,7 +53,7 @@ export function ProjectsGrid() {
       icon: TrendingUp,
       nameKey: "profit_name" as const,
       descKey: "profit_desc" as const,
-      href: "#",
+      href: "https://www.linkedin.com/in/sidneymatos732",
       tags: ["Analytics", "Sellerboard", "Global"],
       accent: "oklch(0.70 0.19 25)",
     },
