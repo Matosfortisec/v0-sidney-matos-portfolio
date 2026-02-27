@@ -8,13 +8,15 @@
 
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const outDir = path.join(__dirname, "..", "public");
+const outDir = "/vercel/share/v0-project/public";
 const outFile = path.join(outDir, "Resume_Sidney_Matos_AI_Engineer.pdf");
 
-if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+try {
+  if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+} catch (e) {
+  console.log("[v0] Could not create dir (may already exist):", e.message);
+}
 
 // ── Minimal valid PDF/1.4 ────────────────────────────────────────────────────
 // Uses raw PDF syntax so no third-party library is needed.

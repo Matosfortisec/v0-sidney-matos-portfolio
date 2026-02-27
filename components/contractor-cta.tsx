@@ -135,7 +135,8 @@ export function ContractorCTA() {
           </a>
 
           <a
-            href="/cv-sidney-matos.pdf"
+            href="/Resume_Sidney_Matos_AI_Engineer.pdf"
+            download="Resume_Sidney_Matos_AI_Engineer.pdf"
             className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-200 hover:scale-105 w-full sm:w-auto justify-center"
             style={{
               background: "oklch(0.13 0 0)",
