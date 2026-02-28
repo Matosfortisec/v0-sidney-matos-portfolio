@@ -7,10 +7,16 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Sidney Matos — Senior AI & Full-Stack Engineer',
+  title: 'Sidney Matos | Arquiteto de IA - Segurança Enterprise',
   description:
-    'Senior Full-Stack Developer specializing in Autonomous AI Agents and Secure Cloud Architectures. HarvardX Cybersecurity Certified.',
+    'Arquiteto de IA especializado em infraestrutura segura com criptografia AES-256, RAG de alto desempenho e compliance GDPR/HIPAA. Certificação HarvardX. Consultoria técnica para empresas críticas.',
   generator: 'v0.app',
+  keywords: 'IA segura, RAG enterprise, arquitetura cloud, cibersegurança, GDPR, compliance',
+  openGraph: {
+    title: 'Sidney Matos | Arquiteto de IA Segura',
+    description: 'Infraestrutura de IA empresarial com segurança de nível militar. Especialista em RAG, AES-256 e compliance.',
+    type: 'website',
+  },
   icons: {
     icon: [
       {
@@ -36,8 +42,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="font-sans antialiased" style={{ background: "oklch(0.10 0 0)" }}>
+    <html lang="pt-BR" className="dark">
+      <body className="font-sans antialiased" style={{ background: "oklch(0.08 0 0)" }}>
         {children}
         <Analytics />
       </body>
