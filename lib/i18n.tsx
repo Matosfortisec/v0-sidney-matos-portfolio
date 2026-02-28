@@ -63,6 +63,8 @@ export const translations = {
       profit_desc: "Real-time profitability tracking dashboard for e-commerce sellers. Live margin calculation, COGS breakdown, and trend analysis.",
       upwork_name: "Upwork Global",
       upwork_desc: "Top-rated profile with verified international clients across the US, UK, and Europe. 100% Job Success Score.",
+      aes_name: "Secure AI Platform",
+      aes_desc: "Enterprise-grade AI architecture with AES-256 encryption, zero-trust security, and autonomous agent orchestration. Handles sensitive data with military-grade protection.",
     },
     terminal: {
       title: "Sidney AI Twin",
@@ -143,6 +145,8 @@ export const translations = {
       profit_desc: "Dashboard de rastreamento de lucratividade em tempo real para vendedores. Cálculo de margem ao vivo e análise de tendências.",
       upwork_name: "Upwork Global",
       upwork_desc: "Perfil top-rated com clientes verificados nos EUA, Reino Unido e Europa. 100% de taxa de sucesso.",
+      aes_name: "Plataforma Segura de IA",
+      aes_desc: "Arquitetura de IA de nível empresarial com encriptação AES-256, segurança zero-trust e orquestração de agentes autónomos. Protege dados sensíveis com segurança de nível militar.",
     },
     terminal: {
       title: "Sidney AI Twin",

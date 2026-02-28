@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Building2, Pill, BarChart3, Package, TrendingUp, Globe } from "lucide-react";
+import { ExternalLink, Building2, Pill, BarChart3, Package, TrendingUp, Globe, Lock } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 
 const fadeUp = {
@@ -65,6 +65,15 @@ export function ProjectsGrid() {
       tags: ["Freelance", "Verified", "Global"],
       accent: "oklch(0.72 0.16 60)",
     },
+    {
+      icon: Lock,
+      nameKey: "aes_name" as const,
+      descKey: "aes_desc" as const,
+      href: "https://v0-landing-page-sidney-matos.vercel.app/",
+      tags: ["Security", "AI Architecture", "Enterprise"],
+      accent: "oklch(0.80 0.20 120)",
+      featured: true,
+    },
   ];
 
   return (
@@ -104,6 +113,7 @@ export function ProjectsGrid() {
           {projects.map((project, i) => {
             const Icon = project.icon;
             const isExternal = project.href !== "#";
+            const isFeatured = "featured" in project && project.featured;
             return (
               <motion.div
                 key={project.nameKey}
@@ -112,10 +122,11 @@ export function ProjectsGrid() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
-                className="relative flex flex-col gap-4 p-6 rounded-2xl overflow-hidden group transition-all duration-300"
+                className={`relative flex flex-col gap-4 p-6 rounded-2xl overflow-hidden group transition-all duration-300 ${isFeatured ? "sm:col-span-2 lg:col-span-1" : ""}`}
                 style={{
-                  background: "oklch(0.13 0 0)",
-                  border: "1px solid oklch(0.20 0 0)",
+                  background: isFeatured ? "oklch(0.14 0.05 120 / 0.5)" : "oklch(0.13 0 0)",
+                  border: isFeatured ? "1.5px solid oklch(0.80 0.20 120 / 0.5)" : "1px solid oklch(0.20 0 0)",
+                  boxShadow: isFeatured ? "0 0 32px oklch(0.80 0.20 120 / 0.15)" : "none",
                 }}
                 whileHover={{ y: -4, borderColor: `${project.accent}50` }}
               >
@@ -127,6 +138,20 @@ export function ProjectsGrid() {
                   }}
                   aria-hidden="true"
                 />
+
+                {/* Featured badge */}
+                {isFeatured && (
+                  <div
+                    className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-mono font-semibold tracking-widest"
+                    style={{
+                      background: `${project.accent}25`,
+                      border: `1px solid ${project.accent}50`,
+                      color: project.accent,
+                    }}
+                  >
+                    FEATURED
+                  </div>
+                )}
 
                 {/* Icon */}
                 <div
